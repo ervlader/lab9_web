@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Аптека</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>Аптека</h1>
+<p><a href="/chat">Перейти в WebSocket чат-игру</a></p>
+
+
+<p>Всего товаров: <%= items.length %></p>
+
+
+<form id="form">
+  <input type="text" id="name" placeholder="Название лекарства">
+  <input type="number" id="price" placeholder="Цена">
+  <button type="submit">Добавить</button>
+</form>
+
+<h2>Список товаров (EJS)</h2>
+
+
+<div>
+  <% items.forEach(item => { %>
+    <div>
+      <strong><%= item.name %></strong> — <%= item.price %> руб.
+    </div>
+  <% }) %>
+</div>
+
+<hr>
+
+<h2>Список товаров (через JS)</h2>
+
+<div>
+  <input type="text" id="searchInput" placeholder="Поиск по названию">
+  <button id="sortBtn">Сортировка: А→Я</button>
+</div>
+
+<div id="list"></div>
+
+<div id="pagination"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
+

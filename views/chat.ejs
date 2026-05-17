@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>WebSocket чат-игра</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="chat-container">
+    <h1>🎮 Чат-игра «Угадай число»</h1>
+    <p>Введите число от 1 до 100. Сервер подскажет больше оно или меньше.</p>
+
+    <div class="top-panel">
+      <span>Игроков онлайн: <strong id="players">0</strong></span>
+      <a href="/">← Вернуться в аптеку</a>
+    </div>
+
+    <div id="messages" class="messages"></div>
+
+    <form id="chatForm" class="chat-form">
+      <input type="text" id="messageInput" placeholder="Введите сообщение или число" autocomplete="off">
+      <button type="submit">Отправить</button>
+    </form>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const username = prompt('Введите ваше имя') || 'Гость';
+
+    socket.emit('join', username);
+
+    const messages = document.getElementById('messages');
+    const form = document.getElementById('chatForm');
+    const input = document.getElementById('messageInput');
+    const players = document.getElementById('players');
+
+    function addMessage(data) {
+      const div = document.createElement('div');
+      div.className = 'message';
+      div.innerHTML = `<strong>${data.user}:</strong> ${data.text}`;
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    socket.on('history', (history) => {
+      messages.innerHTML = '';
+      history.forEach(addMessage);
+    });
+
+    socket.on('message', addMessage);
+
+    socket.on('players', (count) => {
+      players.textContent = count;
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      if (!input.value.trim()) return;
+
+      socket.emit('chat message', input.value);
+      input.value = '';
+    });
+  </script>
+</body>
+</html>
